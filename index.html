@@ -74,7 +74,7 @@
   /* Hero */
   .hero { position: relative; padding: 18px 16px 22px; overflow: hidden; }
   .hero-bg {
-    position: absolute; inset: 0; z-index: 0;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0;
     background:
       radial-gradient(420px 260px at 20% 0%, rgba(95, 212, 200, 0.28), transparent 70%),
       radial-gradient(360px 240px at 100% 20%, rgba(226, 194, 144, 0.12), transparent 70%),
@@ -83,7 +83,8 @@
   .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
   .hero-row { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: end; }
   .poster {
-    border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4;
+    width: 118px; height: 157px;
+    border-radius: 12px; overflow: hidden;
     box-shadow: 0 16px 40px -16px rgba(95, 212, 200, 0.55), 0 0 0 1px var(--line);
   }
   .poster svg { display: block; width: 100%; height: 100%; }
@@ -138,7 +139,7 @@
   .ranges button[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: transparent; }
   .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
   .tile {
-    position: relative; aspect-ratio: 1 / 1; border-radius: 10px;
+    position: relative; min-height: 46px; aspect-ratio: 1 / 1; border-radius: 10px;
     display: grid; place-items: center;
     background: var(--card); border: 1px solid var(--line);
     color: var(--text); text-decoration: none; font-weight: 800; font-size: 16px;
@@ -186,8 +187,7 @@
   .eps li.read .ep-no { background: var(--bg-2); color: var(--muted); }
   .ep-body { min-width: 0; }
   .ep-title { display: block; font-weight: 700; font-size: 16px; line-height: 1.3; margin-bottom: 3px; }
-  .ep-desc { display: block; font-size: 14px; color: var(--muted); }
-  .js .ep-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ep-desc { display: block; font-size: 15px; line-height: 1.6; color: #c9d8de; }
   .ep-hook { color: var(--gold); }
 
   /* FAQ + footer */
@@ -204,7 +204,7 @@
   footer p { margin: 0 0 8px; }
 
   /* Reader */
-  .reader { position: fixed; inset: 0; z-index: 50; background: #030c15; display: flex; justify-content: center; }
+  .reader { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; background: #030c15; display: flex; justify-content: center; }
   .reader[hidden] { display: none; }
   .r-inner { width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
   .r-top {
@@ -254,6 +254,7 @@
   @media (max-width: 360px) {
     .grid { grid-template-columns: repeat(5, 1fr); }
     .hero-row { grid-template-columns: 100px 1fr; }
+    .poster { width: 100px; height: 133px; }
     h1 { font-size: 30px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -376,7 +377,7 @@
   <section class="block" id="list">
     <div class="block-head">
       <h2>Все серии подряд</h2>
-      <span class="muted">Нажмите, чтобы читать</span>
+      <span class="muted">Нажмите, чтобы листать по одной</span>
     </div>
     <ol class="eps">
       <li id="ep-1" data-n="1"><a href="#ep-1"><span class="ep-no">1</span><span class="ep-body"><span class="ep-title">Наперекор отцу</span><span class="ep-desc"><span class="ep-text">Русалка Фрейя говорит отцу, морскому королю Ориону, что хочет жить на суше среди людей. Орион уверен, что люди лживы и жадны: даже рыбак, которого Фрейя когда-то оберегала в море, разбогател только благодаря ей. Но Фрейя помнит, как в детстве запуталась в сетях и этот рыбак, Генри, тайком отпустил её. Она уходит, и отец отрекается от неё.</span> <span class="ep-hook">Куда приведёт её этот путь?</span></span></span></a></li>
@@ -497,7 +498,6 @@
 
 <script>
 (function () {
-  document.documentElement.classList.add('js');
   var TOTAL = 55;
   var baseTitle = document.title;
   var items = [].slice.call(document.querySelectorAll('.eps > li'));
@@ -659,8 +659,19 @@
     }
   });
 
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#ep-"]') : null;
+    if (!a) return;
+    var n = +a.getAttribute('href').slice(4);
+    if (!(n >= 1 && n <= TOTAL)) return;
+    e.preventDefault();
+    history.pushState(null, '', '#ep-' + n);
+    openEp(n);
+  });
+
   window.addEventListener('hashchange', route);
   renderGrid(); markList(); renderCta();
+  document.documentElement.classList.add('js');
   route();
 })();
 </script>
