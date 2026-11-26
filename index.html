@@ -2,495 +2,667 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Слеза Русалки: пересказ сериала</title>
-<meta name="description" content="Пересказ мини-сериала «Слеза Русалки» (The Mermaid's Tear): сюжет, персонажи, все главы истории и финал.">
-<meta property="og:title" content="Слеза Русалки: пересказ сериала">
-<meta property="og:description" content="Русалка Фрейя три года была женой человека, который её презирал. Сюжет, персонажи и финал.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Слеза Русалки: все 55 серий</title>
+<meta name="description" content="Пересказ мини-сериала «Слеза Русалки» (The Mermaid's Tear): все 55 серий по порядку, персонажи и финал.">
+<meta property="og:title" content="Слеза Русалки: все 55 серий">
+<meta property="og:description" content="Русалка Фрейя три года была женой человека, который её презирал. Пересказ всех 55 серий.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#06131f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #06131f;
     --bg-2: #0a1f30;
-    --card: #0e283b;
-    --card-2: #123247;
+    --card: #0f2a3d;
+    --card-2: #143449;
     --line: rgba(234, 242, 244, 0.1);
     --text: #eaf2f4;
-    --muted: #a3bac4;
+    --muted: #9fb6c0;
     --accent: #5fd4c8;
     --accent-ink: #052a29;
     --pearl: #f4ecdf;
     --gold: #e2c290;
-    --danger: #ff8a7a;
-    --radius: 18px;
     --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
-    background-image:
-      radial-gradient(1200px 600px at 80% -10%, rgba(95, 212, 200, 0.12), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgba(226, 194, 144, 0.06), transparent 60%);
-    background-attachment: fixed;
+    background: #030c15;
     color: var(--text);
     font-family: var(--sans);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
   }
+  body.reading { overflow: hidden; }
   a { color: var(--accent); }
-  a:focus-visible, summary:focus-visible, .btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 8px;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* Header */
-  .top {
+  .app {
+    max-width: 560px; margin: 0 auto; min-height: 100vh;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  /* Top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    height: 54px; padding: 0 8px 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(6, 19, 31, 0.86);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    background: rgba(6, 19, 31, 0.8);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    position: sticky; top: 0; z-index: 10;
   }
-  .top .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
-  .brand {
+  .logo {
     display: flex; align-items: center; gap: 10px;
-    font-family: var(--serif); font-size: 22px; font-weight: 600;
-    color: var(--pearl); text-decoration: none; white-space: nowrap;
+    color: var(--pearl); text-decoration: none;
+    font-family: var(--serif); font-size: 21px; font-weight: 700;
   }
-  .brand svg { flex: none; }
-  .nav { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a {
-    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
-    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  .icon-btn {
+    width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--text);
+    display: grid; place-items: center; cursor: pointer;
   }
-  .nav a:hover { color: var(--text); background: var(--card); }
+  .icon-btn:hover { background: var(--card); }
 
   /* Hero */
-  .hero { padding: 36px 0 28px; }
-  .hero .wrap { display: grid; grid-template-columns: 280px 1fr; gap: 36px; align-items: start; }
+  .hero { position: relative; padding: 18px 16px 22px; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(420px 260px at 20% 0%, rgba(95, 212, 200, 0.28), transparent 70%),
+      radial-gradient(360px 240px at 100% 20%, rgba(226, 194, 144, 0.12), transparent 70%),
+      linear-gradient(180deg, #0b2b3e 0%, var(--bg) 85%);
+  }
+  .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
+  .hero-row { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: end; }
   .poster {
-    border-radius: var(--radius); overflow: hidden;
-    box-shadow: 0 30px 80px -30px rgba(95, 212, 200, 0.45), 0 0 0 1px var(--line);
-    aspect-ratio: 3 / 4; background: var(--bg-2);
+    border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 4;
+    box-shadow: 0 16px 40px -16px rgba(95, 212, 200, 0.55), 0 0 0 1px var(--line);
   }
   .poster svg { display: block; width: 100%; height: 100%; }
-  .crumbs { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
   h1 {
-    font-family: var(--serif); font-weight: 600; color: var(--pearl);
-    font-size: clamp(40px, 6vw, 64px); line-height: 1.02; margin: 0;
-    letter-spacing: -0.01em;
+    margin: 0; font-family: var(--serif); font-weight: 700; color: var(--pearl);
+    font-size: 34px; line-height: 1.02;
   }
-  .orig { color: var(--muted); margin: 8px 0 18px; font-size: 15px; }
-  .orig i { font-family: var(--serif); font-size: 19px; color: var(--gold); }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; padding: 0; list-style: none; }
-  .meta li { display: flex; align-items: baseline; gap: 6px; font-size: 14px; color: var(--muted); }
-  .meta b { color: var(--text); font-size: 18px; font-weight: 700; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .orig { margin: 4px 0 10px; color: var(--gold); font-family: var(--serif); font-style: italic; font-size: 17px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .stats b { color: var(--text); }
+  .tags {
+    display: flex; gap: 8px; margin: 16px -16px 0; padding: 0 16px;
+    list-style: none; overflow-x: auto; scrollbar-width: none;
+  }
+  .tags::-webkit-scrollbar { display: none; }
   .tags li {
-    font-size: 13px; font-weight: 600; color: var(--text);
-    padding: 5px 12px; border-radius: 999px;
-    background: var(--card); border: 1px solid var(--line);
+    flex: none; font-size: 13px; font-weight: 600; white-space: nowrap;
+    padding: 5px 12px; border-radius: 999px; background: rgba(15, 42, 61, 0.85); border: 1px solid var(--line);
   }
-  .lede { font-size: 18px; color: var(--text); max-width: 60ch; margin: 0 0 24px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 999px;
-    font-weight: 700; font-size: 15px; text-decoration: none;
-    transition: transform 0.15s ease, background 0.15s ease;
+  .synopsis { margin-top: 16px; font-size: 15px; color: #d6e3e7; }
+  .synopsis p { margin: 0 0 10px; }
+  .js .synopsis.clamp {
+    max-height: 7.2em; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-ghost { color: var(--text); border: 1px solid var(--line); background: var(--card); }
+  .more {
+    border: 0; background: none; color: var(--accent); font-weight: 700; font-size: 14px;
+    padding: 4px 0; cursor: pointer;
+  }
+  .cta {
+    margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 15px 20px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: 16px; text-decoration: none;
+  }
+  .restart { display: block; text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .restart[hidden], .more[hidden] { display: none; }
 
-  /* Sections */
-  section { padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
-  h2 {
-    font-family: var(--serif); font-weight: 600; color: var(--pearl);
-    font-size: clamp(30px, 4vw, 40px); line-height: 1.1; margin: 0 0 6px;
-  }
-  .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-  .prose { max-width: 70ch; }
-  .prose p { margin: 0 0 16px; font-size: 17px; }
+  /* Blocks */
+  .block { padding: 24px 16px; border-top: 1px solid var(--line); scroll-margin-top: 54px; }
+  .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  h2 { margin: 0; font-family: var(--serif); font-weight: 700; color: var(--pearl); font-size: 27px; line-height: 1.1; }
+  .muted { color: var(--muted); font-size: 13px; }
 
-  /* Characters */
-  .cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .person {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px;
+  /* Episode grid */
+  .ranges { display: flex; gap: 8px; margin-bottom: 14px; }
+  .ranges button {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;
   }
-  .person header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-  .avatar {
-    width: 52px; height: 52px; border-radius: 50%; flex: none;
+  .ranges button[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: transparent; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .tile {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 10px;
     display: grid; place-items: center;
-    font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--accent-ink);
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-weight: 800; font-size: 16px;
   }
-  .person h3 { margin: 0; font-size: 18px; line-height: 1.2; }
-  .role { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 2px; }
-  .person p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tile:hover { background: var(--card-2); }
+  .tile.read { background: var(--bg-2); color: var(--muted); }
+  .tile.read::after {
+    content: ""; position: absolute; top: 6px; right: 6px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .tile.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+  .grid-fallback { color: var(--muted); font-size: 14px; margin: 0; }
+  .js .grid-fallback { display: none; }
 
-  /* Chapters */
-  .chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: ch; }
-  .chapter {
-    position: relative; background: var(--card); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 20px 20px 22px;
-    display: flex; flex-direction: column;
+  /* Cast */
+  .cast {
+    display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px 4px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
-  .chapter .num {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 6px;
+  .cast::-webkit-scrollbar { display: none; }
+  .person {
+    flex: none; width: 232px; scroll-snap-align: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
   }
-  .chapter h3 { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--pearl); margin: 0 0 10px; line-height: 1.1; }
-  .chapter p { margin: 0 0 12px; font-size: 15px; color: var(--text); }
-  .chapter .hook { margin: auto 0 0; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--gold); font-style: italic; font-family: var(--serif); font-size: 19px; line-height: 1.3; }
+  .person header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .avatar {
+    flex: none; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--accent-ink);
+  }
+  .person h3 { margin: 0; font-size: 16px; line-height: 1.2; }
+  .role { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .person p { margin: 0; font-size: 14px; color: var(--muted); }
 
-  /* Finale spoiler */
-  .spoiler {
-    background: linear-gradient(180deg, var(--card-2), var(--card));
-    border: 1px solid rgba(95, 212, 200, 0.35); border-radius: var(--radius);
-    overflow: hidden;
+  /* Episode list */
+  .eps { list-style: none; margin: 0; padding: 0; }
+  .eps li { border-bottom: 1px solid var(--line); scroll-margin-top: 60px; }
+  .eps li:last-child { border-bottom: 0; }
+  .eps a { display: flex; gap: 14px; padding: 14px 0; color: var(--text); text-decoration: none; }
+  .ep-no {
+    flex: none; width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--card); color: var(--accent); font-weight: 800;
   }
-  .spoiler summary {
-    list-style: none; cursor: pointer; padding: 20px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    font-weight: 700; font-size: 17px;
-  }
-  .spoiler summary::-webkit-details-marker { display: none; }
-  .spoiler summary .warn { display: block; font-weight: 500; font-size: 14px; color: var(--muted); margin-top: 2px; }
-  .spoiler summary .chev {
-    flex: none; width: 36px; height: 36px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--accent); color: var(--accent-ink);
-    transition: transform 0.2s ease;
-  }
-  .spoiler[open] summary .chev { transform: rotate(180deg); }
-  .spoiler .body { padding: 0 24px 24px; }
-  .spoiler .body p { font-size: 17px; margin: 0 0 16px; max-width: 70ch; }
-  .note {
-    font-size: 14px; color: var(--muted); border-left: 3px solid var(--gold);
-    padding: 4px 0 4px 14px; margin: 8px 0 0; max-width: 70ch;
-  }
+  .eps li.read .ep-no { background: var(--bg-2); color: var(--muted); }
+  .ep-body { min-width: 0; }
+  .ep-title { display: block; font-weight: 700; font-size: 16px; line-height: 1.3; margin-bottom: 3px; }
+  .ep-desc { display: block; font-size: 14px; color: var(--muted); }
+  .js .ep-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ep-hook { color: var(--gold); }
 
-  /* FAQ */
+  /* FAQ + footer */
   .faq details { border-bottom: 1px solid var(--line); }
   .faq summary {
-    cursor: pointer; list-style: none; padding: 16px 0;
-    display: flex; justify-content: space-between; gap: 16px;
-    font-weight: 700; font-size: 16px;
+    list-style: none; cursor: pointer; padding: 14px 0;
+    display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 15px;
   }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
   .faq details[open] summary::after { content: "\2212"; }
-  .faq details p { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
+  .faq p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  footer { padding: 20px 16px 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer p { margin: 0 0 8px; }
 
-  /* Footer */
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
-  footer p { margin: 0 0 8px; max-width: 75ch; }
+  /* Reader */
+  .reader { position: fixed; inset: 0; z-index: 50; background: #030c15; display: flex; justify-content: center; }
+  .reader[hidden] { display: none; }
+  .r-inner { width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+  .r-top {
+    flex: none; height: 54px; padding: 0 6px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .r-count { font-weight: 700; font-size: 15px; }
+  .r-progress { flex: none; height: 3px; background: var(--line); }
+  .r-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease; }
+  .r-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 28px; outline: none; }
+  .r-cover {
+    position: relative; height: 168px; border-radius: 16px; overflow: hidden;
+    display: flex; align-items: flex-end; padding: 16px 18px;
+    background:
+      radial-gradient(260px 160px at 70% 20%, rgba(191, 243, 236, 0.35), transparent 70%),
+      linear-gradient(180deg, #0d4a57, #0a2c3d);
+  }
+  .r-cover svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70px; }
+  .r-ep { position: relative; display: flex; align-items: baseline; gap: 8px; color: var(--pearl); }
+  .r-ep small { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); }
+  .r-ep b { font-family: var(--serif); font-size: 64px; line-height: 0.9; }
+  .r-title { margin: 18px 0 10px; font-family: var(--serif); font-weight: 700; color: var(--pearl); font-size: 30px; line-height: 1.1; }
+  .r-text { margin: 0 0 16px; font-size: 18px; line-height: 1.7; }
+  .r-hook { margin: 0; font-family: var(--serif); font-style: italic; font-size: 23px; line-height: 1.3; color: var(--gold); }
+  .r-hint { margin: 22px 0 0; font-size: 13px; color: var(--muted); }
+  .r-nav {
+    flex: none; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); background: var(--bg);
+  }
+  .r-nav button {
+    padding: 14px 12px; border-radius: 999px; cursor: pointer;
+    font-weight: 800; font-size: 15px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+  }
+  .r-nav .primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .r-nav button[disabled] { opacity: 0.35; cursor: default; }
 
-  @media (max-width: 900px) {
-    .cast, .chapters { grid-template-columns: repeat(2, 1fr); }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+    background: var(--pearl); color: var(--bg); font-weight: 700; font-size: 14px;
+    padding: 10px 18px; border-radius: 999px; z-index: 60;
   }
-  @media (max-width: 720px) {
-    .hero { padding-top: 24px; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
-    .poster { max-width: 240px; margin: 0 auto; }
-    .hero-info { text-align: left; }
-    .nav { display: none; }
-    .lede { font-size: 17px; }
-    section { padding: 32px 0; }
-  }
-  @media (max-width: 560px) {
-    .cast, .chapters { grid-template-columns: 1fr; }
-    .actions .btn { flex: 1 1 auto; justify-content: center; }
+  .toast[hidden] { display: none; }
+
+  @media (max-width: 360px) {
+    .grid { grid-template-columns: repeat(5, 1fr); }
+    .hero-row { grid-template-columns: 100px 1fr; }
+    h1 { font-size: 30px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn, .spoiler summary .chev { transition: none; }
+    .r-progress span { transition: none; }
   }
 </style>
 </head>
 <body>
+<div class="app">
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Слеза Русалки, в начало">
-      <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C11 1 2 11.5 2 17a9 9 0 0 0 18 0C20 11.5 11 1 11 1Z" fill="#5fd4c8"/><ellipse cx="7.5" cy="16" rx="2" ry="3" fill="#ffffff" opacity=".55"/></svg>
-      Слеза Русалки
-    </a>
-    <nav class="nav" aria-label="Разделы">
-      <a href="#story">История</a>
-      <a href="#cast">Персонажи</a>
-      <a href="#chapters">Главы</a>
-      <a href="#finale">Финал</a>
-      <a href="#faq">Вопросы</a>
-    </nav>
-  </div>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Слеза Русалки, в начало">
+    <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C11 1 2 11.5 2 17a9 9 0 0 0 18 0C20 11.5 11 1 11 1Z" fill="#5fd4c8"/><ellipse cx="7.5" cy="16" rx="2" ry="3" fill="#fff" opacity=".55"/></svg>
+    Слеза Русалки
+  </a>
+  <button class="icon-btn" id="share" type="button" aria-label="Поделиться ссылкой">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+  </button>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-row">
       <div class="poster">
-        <svg viewBox="0 0 300 400" role="img" aria-label="Обложка: светящаяся жемчужная слеза над морскими волнами">
+        <svg viewBox="0 0 300 400" role="img" aria-label="Обложка: светящаяся жемчужная слеза над волнами">
           <defs>
-            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0b2a40"/>
-              <stop offset="0.55" stop-color="#0d4a57"/>
-              <stop offset="1" stop-color="#062431"/>
-            </linearGradient>
-            <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
-              <stop offset="0" stop-color="#bff3ec" stop-opacity="0.75"/>
-              <stop offset="1" stop-color="#5fd4c8" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="pearl" cx="0.38" cy="0.62" r="0.7">
-              <stop offset="0" stop-color="#ffffff"/>
-              <stop offset="0.45" stop-color="#f4ecdf"/>
-              <stop offset="0.8" stop-color="#cfe9e6"/>
-              <stop offset="1" stop-color="#8fc9c4"/>
-            </radialGradient>
-            <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
-              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a40"/><stop offset=".55" stop-color="#0d4a57"/><stop offset="1" stop-color="#062431"/></linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#bff3ec" stop-opacity=".75"/><stop offset="1" stop-color="#5fd4c8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="pearl" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f4ecdf"/><stop offset=".8" stop-color="#cfe9e6"/><stop offset="1" stop-color="#8fc9c4"/></radialGradient>
+            <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           </defs>
           <rect width="300" height="400" fill="url(#sea)"/>
           <path d="M120 0 L90 260 L140 260 L150 0Z" fill="url(#ray)"/>
-          <path d="M170 0 L165 240 L215 240 L195 0Z" fill="url(#ray)" opacity="0.7"/>
-          <path d="M215 0 L235 220 L275 220 L240 0Z" fill="url(#ray)" opacity="0.5"/>
+          <path d="M170 0 L165 240 L215 240 L195 0Z" fill="url(#ray)" opacity=".7"/>
           <circle cx="150" cy="165" r="120" fill="url(#glow)"/>
           <path d="M150 70 C150 70 104 132 104 162 a46 46 0 0 0 92 0 C196 132 150 70 150 70Z" fill="url(#pearl)"/>
-          <ellipse cx="132" cy="158" rx="9" ry="15" fill="#ffffff" opacity="0.7"/>
-          <circle cx="62" cy="120" r="3" fill="#bff3ec" opacity="0.6"/>
-          <circle cx="78" cy="96" r="2" fill="#bff3ec" opacity="0.5"/>
-          <circle cx="236" cy="138" r="2.5" fill="#bff3ec" opacity="0.6"/>
-          <circle cx="248" cy="104" r="1.6" fill="#bff3ec" opacity="0.5"/>
-          <path d="M0 272 C40 258 70 286 110 272 S180 258 220 272 S280 286 300 272 V400 H0Z" fill="#0a3a49" opacity="0.9"/>
+          <ellipse cx="132" cy="158" rx="9" ry="15" fill="#fff" opacity=".7"/>
+          <circle cx="62" cy="120" r="3" fill="#bff3ec" opacity=".6"/>
+          <circle cx="236" cy="138" r="2.5" fill="#bff3ec" opacity=".6"/>
+          <path d="M0 272 C40 258 70 286 110 272 S180 258 220 272 S280 286 300 272 V400 H0Z" fill="#0a3a49" opacity=".9"/>
           <path d="M0 296 C50 282 80 308 130 296 S210 282 250 296 S290 306 300 300 V400 H0Z" fill="#082f3c"/>
-          <text x="150" y="342" text-anchor="middle" fill="#f4ecdf" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-weight="600">Слеза Русалки</text>
-          <text x="150" y="368" text-anchor="middle" fill="#e2c290" font-family="Manrope, system-ui, sans-serif" font-size="11" letter-spacing="3">ПЕРЕСКАЗ ИСТОРИИ</text>
+          <text x="150" y="350" text-anchor="middle" fill="#f4ecdf" font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-weight="700">Слеза Русалки</text>
         </svg>
       </div>
-
-      <div class="hero-info">
-        <p class="crumbs">Мини-сериал · пересказ</p>
+      <div>
         <h1>Слеза Русалки</h1>
-        <p class="orig">Оригинальное название: <i>The Mermaid's Tear</i></p>
-        <ul class="meta">
+        <p class="orig">The Mermaid's Tear</p>
+        <ul class="stats">
           <li><b>55</b> серий</li>
-          <li><b>2026</b> год</li>
-          <li>Сериал завершён</li>
-          <li>Есть русский дубляж</li>
+          <li>Завершён</li>
+          <li>2026</li>
         </ul>
-        <ul class="tags" aria-label="Жанры">
-          <li>Брак по контракту</li>
-          <li>Скрытая личность</li>
-          <li>Миллиардер</li>
-          <li>Домохозяйка</li>
-          <li>Фэнтези</li>
-        </ul>
-        <p class="lede">Русалка Фрейя три года прожила женой человека, который её презирал, и ни разу не сказала ему, кто она такая. Когда контракт закончился, она просто ушла. Только тогда он понял, кого потерял.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#story">Читать историю</a>
-          <a class="btn btn-ghost" href="https://www.reelshort.com/ru/movie/%D1%81%D0%BB%D0%B5%D0%B7%D0%B0-%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%BA%D0%B8-6ae846e5aec50cdc9504ca43" target="_blank" rel="noopener">Смотреть на ReelShort ↗</a>
-        </div>
       </div>
     </div>
-  </div>
-
-  <section id="story">
-    <div class="wrap">
-      <h2>История «Слезы Русалки»</h2>
-      <p class="sub">О чём сериал, без главных спойлеров</p>
-      <div class="prose">
-        <p>Двадцать лет назад маленькая русалка Фрейя запуталась в рыбацкой сети. Рыбак Генри Локвуд тайком отпустил её, и в благодарность она стала его хранительницей: уводила от его кораблей штормы и пиратов, показывала затонувшие сокровища. Так бедный рыбак стал хозяином огромной судоходной компании.</p>
-        <p>Умирая, Генри просит Фрейю о последней услуге: стать на три года женой его внука Андерсона и незаметно ему помогать. Взамен она получит ноги и свободу от моря. Фрейя соглашается, хотя её отец, морской король Орион, отрекается от неё.</p>
-        <p>Андерсон уверен, что жена вышла за него ради денег. Три года он не замечает ни её заботы, ни того, что все его сделки удаются будто сами собой. Раз за разом он выбирает свою первую любовь Хлою, которая присваивает себе заслуги Фрейи. Когда срок контракта истекает, Фрейя подписывает развод и уходит, ничего не взяв. И только тогда Андерсон начинает понимать, кем на самом деле была его жена.</p>
-      </div>
+    <ul class="tags" aria-label="Жанры">
+      <li>Брак по контракту</li>
+      <li>Скрытая личность</li>
+      <li>Миллиардер</li>
+      <li>Домохозяйка</li>
+      <li>Фэнтези</li>
+    </ul>
+    <div class="synopsis" id="synopsis">
+      <p>Двадцать лет назад маленькая русалка Фрейя запуталась в рыбацкой сети, и рыбак Генри Локвуд тайком отпустил её. В благодарность она стала его хранительницей в море, и бедный рыбак превратился в хозяина огромной судоходной компании.</p>
+      <p>Умирая, Генри просит Фрейю стать на три года женой его внука Андерсона и незаметно ему помогать. Взамен она получит ноги и свободу от моря. Но Андерсон уверен, что жена вышла за него ради денег, и раз за разом выбирает свою первую любовь Хлою, которая присваивает себе заслуги Фрейи.</p>
+      <p>Когда срок контракта истекает, Фрейя уходит, ничего не взяв. И только тогда Андерсон начинает понимать, кем на самом деле была его жена.</p>
     </div>
+    <button class="more" id="more" type="button" hidden>Ещё</button>
+    <a class="cta" id="cta" href="#ep-1">▶ Читать с 1-й серии</a>
+    <a class="restart" id="restart" href="#ep-1" hidden>Начать сначала</a>
   </section>
 
-  <section id="cast">
-    <div class="wrap">
+  <section class="block" id="episodes">
+    <div class="block-head">
+      <h2>Серии</h2>
+      <span class="muted">Все 55 · сериал завершён</span>
+    </div>
+    <div class="ranges" role="tablist" aria-label="Диапазон серий">
+      <button type="button" role="tab" data-range="1" aria-selected="true">1–30</button>
+      <button type="button" role="tab" data-range="31" aria-selected="false">31–55</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="grid-fallback">Все серии по порядку ниже.</p>
+  </section>
+
+  <section class="block" id="cast">
+    <div class="block-head">
       <h2>Персонажи</h2>
-      <p class="sub">Кто есть кто в этой истории</p>
-      <div class="cast">
-        <article class="person">
-          <header>
-            <div class="avatar" style="background:#5fd4c8">Ф</div>
-            <h3>Фрейя<span class="role">главная героиня</span></h3>
-          </header>
-          <p>Дочь морского короля. Ради обещания, данного Генри, три года играет роль тихой домохозяйки и тайно помогает мужу своей магией. Скрывает, кто она на самом деле.</p>
-        </article>
-        <article class="person">
-          <header>
-            <div class="avatar" style="background:#e2c290">А</div>
-            <h3>Андерсон Локвуд<span class="role">муж Фрейи по контракту</span></h3>
-          </header>
-          <p>Внук Генри и наследник судоходной империи. Женится только ради наследства и считает жену охотницей за деньгами. Все свои успехи приписывает себе и Хлое.</p>
-        </article>
-        <article class="person">
-          <header>
-            <div class="avatar" style="background:#ff8a7a">Х</div>
-            <h3>Хлоя<span class="role">бывшая девушка Андерсона</span></h3>
-          </header>
-          <p>Первая любовь Андерсона, вернувшаяся из Парижа. Присваивает себе всё, что сделала Фрейя, и готова на что угодно, лишь бы занять её место.</p>
-        </article>
-        <article class="person">
-          <header>
-            <div class="avatar" style="background:#9fc3ff">А</div>
-            <h3>Август Торн<span class="role">сын директора Чарльза</span></h3>
-          </header>
-          <p>Фрейя спасает его от пиратов, и он влюбляется в неё. Единственный, кто открыто заступается за Фрейю, ещё не зная, кто она такая.</p>
-        </article>
-        <article class="person">
-          <header>
-            <div class="avatar" style="background:#f4ecdf">Г</div>
-            <h3>Генри Локвуд<span class="role">дедушка Андерсона</span></h3>
-          </header>
-          <p>Рыбак, который когда-то спас маленькую русалку и разбогател под её защитой. Перед смертью устраивает брак внука с Фрейей и оставляет ему флешку с правдой.</p>
-        </article>
-        <article class="person">
-          <header>
-            <div class="avatar" style="background:#b7e4a8">Ч</div>
-            <h3>Чарльз Торн<span class="role">директор морского ведомства</span></h3>
-          </header>
-          <p>Человек, от которого зависят морские маршруты Локвудов. Узнав, кто такая Фрейя, становится её верным союзником.</p>
-        </article>
-      </div>
+      <span class="muted">Листайте вбок</span>
+    </div>
+    <div class="cast">
+      <article class="person">
+        <header><div class="avatar" style="background:#5fd4c8">Ф</div><h3>Фрейя<span class="role">главная героиня</span></h3></header>
+        <p>Дочь морского короля. Ради обещания Генри три года играет роль тихой домохозяйки и тайно помогает мужу магией.</p>
+      </article>
+      <article class="person">
+        <header><div class="avatar" style="background:#e2c290">А</div><h3>Андерсон Локвуд<span class="role">муж по контракту</span></h3></header>
+        <p>Наследник судоходной империи. Женится ради наследства и считает жену охотницей за деньгами.</p>
+      </article>
+      <article class="person">
+        <header><div class="avatar" style="background:#ff8a7a">Х</div><h3>Хлоя<span class="role">бывшая девушка Андерсона</span></h3></header>
+        <p>Вернулась из Парижа и присваивает всё, что сделала Фрейя, лишь бы занять её место.</p>
+      </article>
+      <article class="person">
+        <header><div class="avatar" style="background:#9fc3ff">А</div><h3>Август Торн<span class="role">сын директора</span></h3></header>
+        <p>Фрейя спасает его от пиратов, и он влюбляется. Единственный, кто открыто встаёт на её сторону.</p>
+      </article>
+      <article class="person">
+        <header><div class="avatar" style="background:#f4ecdf">Г</div><h3>Генри Локвуд<span class="role">дедушка Андерсона</span></h3></header>
+        <p>Рыбак, который спас русалку. Перед смертью устраивает брак внука и оставляет ему флешку с правдой.</p>
+      </article>
+      <article class="person">
+        <header><div class="avatar" style="background:#b7e4a8">Ч</div><h3>Чарльз Торн<span class="role">директор морского ведомства</span></h3></header>
+        <p>От него зависят маршруты Локвудов. Знает, кто такая Фрейя на самом деле.</p>
+      </article>
     </div>
   </section>
 
-  <section id="chapters">
-    <div class="wrap">
-      <h2>Сюжет по главам</h2>
-      <p class="sub">Вся история в девяти главах. Финал спрятан ниже.</p>
-      <div class="chapters">
-        <article class="chapter">
-          <span class="num">Глава 1</span>
-          <h3>Обещание</h3>
-          <p>Фрейя уходит из подводного царства наперекор отцу: она верит, что не все люди жестоки, ведь когда-то человек спас ей жизнь. Умирающий Генри берёт с неё слово выйти замуж за его внука. По завещанию Андерсон получит компанию, только если женится на девушке, которую выбрал дед. Он соглашается, но с первого дня называет Фрейю охотницей за наследством и обещает, что никогда её не полюбит.</p>
-          <p class="hook">Что может пойти не так за три года?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 2</span>
-          <h3>Домохозяйка</h3>
-          <p>Три года Фрейя готовит, ждёт мужа по ночам и вплетает свою магию в его пижаму, чтобы он спокойно спал. Андерсон отвечает раздражением. До конца контракта пять дней, а компании грозят огромные штрафы: директор морского ведомства Чарльз Торн не одобряет нужный маршрут. В это время пираты похищают его сына Августа, и Фрейя обещает вернуть его за тридцать минут.</p>
-          <p class="hook">Неужели обычная домохозяйка справится с самыми опасными пиратами?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 3</span>
-          <h3>Первая любовь</h3>
-          <p>Август возвращается целым, а грозный король пиратов извиняется перед Фрейей, как провинившийся мальчишка. Маршрут одобрен. Но на юбилее компании появляется Хлоя, и Андерсон бросает жену посреди праздника, чтобы отвезти «подвернувшую ногу» Хлою в больницу. Когда Фрейя говорит, что маршрут уже получен, муж смеётся над ней. А Хлоя спокойно забирает эту заслугу себе.</p>
-          <p class="hook">Сколько ещё Фрейя сможет молчать?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 4</span>
-          <h3>Удар</h3>
-          <p>Андерсон едет к Хлое отметить «её» победу. Хлоя пытается его соблазнить, и в этот момент входит Фрейя. В ссоре Андерсон бьёт жену, защищая Хлою, а дома называет её прислугой, которая живёт за его счёт. Тем временем Чарльз Торн узнаёт от короля пиратов, кто такая Фрейя на самом деле, а Август начинает искать женщину, которая его спасла.</p>
-          <p class="hook">Поймёт ли Андерсон, что теряет, пока не поздно?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 5</span>
-          <h3>День рождения</h3>
-          <p>На день рождения мужа Фрейя дарит древнее кольцо из Атлантиды. Гости высмеивают его как ржавую подделку, и Андерсон при всех надевает изумрудное кольцо от Хлои. Потом Хлоя прыгает в бассейн, утягивая за собой Фрейю, и кричит, что её толкнули. Андерсон спасает Хлою и оставляет жену в воде. В эту минуту истекает срок контракта.</p>
-          <p class="hook">Фрейя свободна. Что она сделает со своей свободой?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 6</span>
-          <h3>Развод</h3>
-          <p>Фрейю из бассейна вытаскивает Август и признаётся, что готов стать ей мужем, если она захочет. На следующий день Фрейя кладёт перед Андерсоном подписанные документы о разводе. Хлоя требует, чтобы она ушла ни с чем, и Фрейя оставляет бывшему мужу три миллиона «за три года жилья и стола». У ворот её ждёт машина Торнов.</p>
-          <p class="hook">Андерсон уверен, что через два дня она вернётся. Так ли это?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 7</span>
-          <h3>Цена ошибки</h3>
-          <p>Фрейя прилетает на открытие закрытого клуба на вертолёте как самая важная гостья, и друзей Андерсона, которые пытаются её унизить, выставляет охрана. Андерсон умоляет её вернуться, но она отвечает, что любила его, а теперь ничего не осталось. Его дела рушатся: партнёры работали с ним только ради жены. А кольцо из Атлантиды оказывается настоящим и стоит десять миллионов.</p>
-          <p class="hook">Сможет ли он вернуть то, что потерял?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 8</span>
-          <h3>Флешка Генри</h3>
-          <p>Андерсон находит флешку, которую дед велел открыть только через три года. Генри рассказывает: каждый успех внука, каждая открытая дверь были делом Фрейи. Но кто она такая, Андерсон должен узнать сам. Тем временем Адмиралтейский круг готовится к церемонии, на которой впервые появится легендарная Морская Богиня, исполняющая желания.</p>
-          <p class="hook">Что будет, когда Андерсон её увидит?</p>
-        </article>
-        <article class="chapter">
-          <span class="num">Глава 9</span>
-          <h3>Морская Богиня</h3>
-          <p>На церемонии Хлоя хвастается, что это она всё устроила Локвудам, а появление Фрейи встречают насмешками. Август при всех говорит, что любит её, Андерсон зовёт её снова замуж, но она отказывает. Охрана наставляет на Фрейю оружие, и тут в зал входят Чарльз Торн и старейшины и склоняются перед ней. Фрейя и есть Морская Богиня, основательница Адмиралтейского круга.</p>
-          <p class="hook">Простит ли она тех, кто её унижал?</p>
-        </article>
-      </div>
+  <section class="block" id="list">
+    <div class="block-head">
+      <h2>Все серии подряд</h2>
+      <span class="muted">Нажмите, чтобы читать</span>
     </div>
+    <ol class="eps">
+      <li id="ep-1" data-n="1"><a href="#ep-1"><span class="ep-no">1</span><span class="ep-body"><span class="ep-title">Наперекор отцу</span><span class="ep-desc"><span class="ep-text">Русалка Фрейя говорит отцу, морскому королю Ориону, что хочет жить на суше среди людей. Орион уверен, что люди лживы и жадны: даже рыбак, которого Фрейя когда-то оберегала в море, разбогател только благодаря ей. Но Фрейя помнит, как в детстве запуталась в сетях и этот рыбак, Генри, тайком отпустил её. Она уходит, и отец отрекается от неё.</span> <span class="ep-hook">Куда приведёт её этот путь?</span></span></span></a></li>
+      <li id="ep-2" data-n="2"><a href="#ep-2"><span class="ep-no">2</span><span class="ep-body"><span class="ep-title">Последняя ночь в море</span><span class="ep-desc"><span class="ep-text">В благодарность за спасение Фрейя обещает Генри хранить его на воде. Двадцать лет спустя Генри стал миллиардером, но он умирает. Внук Андерсон умоляет деда не сдаваться, а Генри боится, что после его смерти родня растащит компанию, и считает, что внуку нужна хорошая жена. Ночью он отсылает команду и выходит на палубу, чтобы позвать русалку.</span> <span class="ep-hook">С чем он пришёл к Фрейе?</span></span></span></a></li>
+      <li id="ep-3" data-n="3"><a href="#ep-3"><span class="ep-no">3</span><span class="ep-body"><span class="ep-title">Сделка</span><span class="ep-desc"><span class="ep-text">Генри просит Фрейю выйти замуж за его внука на три года. Взамен он поможет ей обрести ноги и стать человеком, а когда срок выйдет, она будет свободна. Фрейя соглашается, хотя отец её не поддержал. Генри просит лишь об одном: позаботиться об Андерсоне.</span> <span class="ep-hook">Что может пойти не так за три года?</span></span></span></a></li>
+      <li id="ep-4" data-n="4"><a href="#ep-4"><span class="ep-no">4</span><span class="ep-body"><span class="ep-title">Никогда тебя не полюблю</span><span class="ep-desc"><span class="ep-text">По завещанию Андерсон получит компанию, только если женится на девушке, которую выбрал дед, иначе всё достанется жадным дядям. Он соглашается, но сразу называет Фрейю охотницей за деньгами и обещает, что никогда её не полюбит. Проходят три года. Фрейя заботится о муже, а он её отталкивает. До конца контракта пять дней, а компании срочно нужен морской маршрут, который не одобряет директор Чарльз Торн.</span> <span class="ep-hook">Поможет ли Фрейя мужу в последний раз?</span></span></span></a></li>
+      <li id="ep-5" data-n="5"><a href="#ep-5"><span class="ep-no">5</span><span class="ep-body"><span class="ep-title">Похищение</span><span class="ep-desc"><span class="ep-text">У Чарльза Торна беда: пираты «Чёрного прилива» захватили его единственного сына Августа, и даже флот боится к ним подойти. В кабинет входит незнакомка в простом платье и обещает вернуть сына за тридцать минут. Чарльз не верит «домохозяйке», но соглашается на сделку: сын в обмен на документы для мужа Фрейи.</span> <span class="ep-hook">Неужели она справится с пиратами?</span></span></span></a></li>
+      <li id="ep-6" data-n="6"><a href="#ep-6"><span class="ep-no">6</span><span class="ep-body"><span class="ep-title">Леди Фрейя</span><span class="ep-desc"><span class="ep-text">Время на исходе, бушует шторм, и Чарльз уже готов выгнать Фрейю. Но к причалу подходит лодка с Августом. Грозный пиратский капитан Джек кланяется Фрейе и извиняется, как провинившийся мальчишка. Август не может отвести от неё глаз и спрашивает, кто она. Чарльз держит слово и подписывает документы Андерсона.</span> <span class="ep-hook">Узнает ли муж, кто ему помог?</span></span></span></a></li>
+      <li id="ep-7" data-n="7"><a href="#ep-7"><span class="ep-no">7</span><span class="ep-body"><span class="ep-title">Первая любовь вернулась</span><span class="ep-desc"><span class="ep-text">На юбилее компании кузен Картер шутит, что кораблям Андерсона везёт, будто их бережёт русалка. Он насмехается над «женой-нахлебницей», и Андерсон неожиданно встаёт на защиту Фрейи. Но тут Картер объявляет новость: из Парижа вернулась Хлоя, студенческая любовь Андерсона. Хлоя входит в зал.</span> <span class="ep-hook">Устоит ли Андерсон?</span></span></span></a></li>
+      <li id="ep-8" data-n="8"><a href="#ep-8"><span class="ep-no">8</span><span class="ep-body"><span class="ep-title">Подвёрнутая нога</span><span class="ep-desc"><span class="ep-text">Гости шепчутся, что жена Андерсона красива, но бесполезна. Хлоя зовёт его танцевать, а потом «подворачивает» ногу. Андерсон бросает Фрейю посреди праздника, чтобы отвезти Хлою в больницу, и раздражённо отмахивается от жены. Фрейя понимает, кого он любит. До свободы остаётся три дня.</span> <span class="ep-hook">Сможет ли она уйти без сожалений?</span></span></span></a></li>
+      <li id="ep-9" data-n="9"><a href="#ep-9"><span class="ep-no">9</span><span class="ep-body"><span class="ep-title">Обычная домохозяйка</span><span class="ep-desc"><span class="ep-text">Компании грозят огромные штрафы, если маршрут не одобрят. Помощник советует попросить Хлою: она дружит с Августом Торном. Фрейя говорит, что уже всё уладила, но Андерсон высмеивает её: у домохозяйки нет ни власти, ни связей. Хлоя приезжает к нему и при Фрейе даёт понять, что он всё ещё принадлежит ей.</span> <span class="ep-hook">Как Фрейя докажет, чего она стоит?</span></span></span></a></li>
+      <li id="ep-10" data-n="10"><a href="#ep-10"><span class="ep-no">10</span><span class="ep-body"><span class="ep-title">Пижама</span><span class="ep-desc"><span class="ep-text">Фрейя тайком вплетает свою магию в пижаму мужа, чтобы после её ухода он спокойно спал. Тем вечером Андерсон отказывает Хлое и едет домой. Но на его воротнике след помады, а в душе он произносит имя Хлои. Фрейя молчит, и это злит его ещё сильнее.</span> <span class="ep-hook">Скажет ли она хоть слово?</span></span></span></a></li>
+      <li id="ep-11" data-n="11"><a href="#ep-11"><span class="ep-no">11</span><span class="ep-body"><span class="ep-title">Цена ног</span><span class="ep-desc"><span class="ep-text">Андерсон кричит, что жена ведёт себя как робот, что ей нужны только деньги и что он никогда её не полюбит. Фрейя отвечает, что любить её больше не нужно: скоро всё закончится. Она вспоминает, какую боль вытерпела, превращаясь в человека, и обещает себе, что после контракта будет жить только для себя. А Хлоя пытается выведать у Августа, кто получил маршрут.</span> <span class="ep-hook">Кто же помог Локвудам?</span></span></span></a></li>
+      <li id="ep-12" data-n="12"><a href="#ep-12"><span class="ep-no">12</span><span class="ep-body"><span class="ep-title">Тайна Фрейи</span><span class="ep-desc"><span class="ep-text">Чарльз поручает Августу лично отвезти Андерсону документы на маршрут. Сын удивлён: почему отец так переменился? Чарльз признаётся, что король пиратов рассказал ему, кто такая Фрейя на самом деле, но сыну пока рано это знать. Август едет в офис Локвудов.</span> <span class="ep-hook">Догадается ли Андерсон, кому обязан?</span></span></span></a></li>
+      <li id="ep-13" data-n="13"><a href="#ep-13"><span class="ep-no">13</span><span class="ep-body"><span class="ep-title">Чужая заслуга</span><span class="ep-desc"><span class="ep-text">Август вручает документы и обещает, что отныне любые маршруты Локвудов будут одобрены. Он советует поблагодарить «свою леди», и Андерсон решает, что речь о Хлое. Та охотно принимает благодарность и зовёт его отпраздновать. Андерсон велит Фрейе не ждать его, а она отвечает: завтра последний день контракта, и она исчезнет из его жизни.</span> <span class="ep-hook">Что ждёт Андерсона у Хлои?</span></span></span></a></li>
+      <li id="ep-14" data-n="14"><a href="#ep-14"><span class="ep-no">14</span><span class="ep-body"><span class="ep-title">Пощёчина</span><span class="ep-desc"><span class="ep-text">Хлоя «случайно» обливает Андерсона вином, отправляет его в душ, пытается соблазнить и шлёт Фрейе компрометирующие снимки. Фрейя приезжает и требует убрать руки от её мужа. В суматохе Андерсон бьёт жену, защищая Хлою. Хлоя умоляет его остаться, но он идёт за Фрейей.</span> <span class="ep-hook">Чем закончится этот вечер?</span></span></span></a></li>
+      <li id="ep-15" data-n="15"><a href="#ep-15"><span class="ep-no">15</span><span class="ep-body"><span class="ep-title">Прислуга</span><span class="ep-desc"><span class="ep-text">Дома Фрейя спрашивает мужа, каково было бы ему на её месте. Андерсон уверен, что маршрут достала Хлоя, и смеётся, когда Фрейя говорит, что это была она. Он называет её избалованной домохозяйкой и прислугой, которая живёт за его счёт, и признаётся, что ненавидит этот брак.</span> <span class="ep-hook">Сколько ещё она будет это терпеть?</span></span></span></a></li>
+      <li id="ep-16" data-n="16"><a href="#ep-16"><span class="ep-no">16</span><span class="ep-body"><span class="ep-title">Давай разведёмся</span><span class="ep-desc"><span class="ep-text">Фрейя спокойно предлагает развестись. Андерсон не верит: куда она пойдёт без него? Фрейя отвечает, что компания стала такой только благодаря ей, но он хвастается, что всего добился сам и с помощью Хлои. Она желает ему пережить бури без неё. А потом Андерсон ранит руку и ждёт, что жена бросится к нему.</span> <span class="ep-hook">Бросится ли?</span></span></span></a></li>
+      <li id="ep-17" data-n="17"><a href="#ep-17"><span class="ep-no">17</span><span class="ep-body"><span class="ep-title">Последний подарок</span><span class="ep-desc"><span class="ep-text">Фрейя перевязывает мужу руку, и рана удивительно быстро перестаёт болеть. Андерсон напоминает про свой завтрашний день рождения, и Фрейя обещает, что это будет последнее, что она для него сделает. Тем временем люди Августа выясняют: все партнёры Локвудов на самом деле слушаются Фрейю, и даже место в Адмиралтейском круге Андерсону дали из-за неё. Август решает прийти на праздник.</span> <span class="ep-hook">Что он там увидит?</span></span></span></a></li>
+      <li id="ep-18" data-n="18"><a href="#ep-18"><span class="ep-no">18</span><span class="ep-body"><span class="ep-title">Кольцо из Атлантиды</span><span class="ep-desc"><span class="ep-text">На дне рождения Картер принимает Фрейю за горничную. Она дарит мужу древнее кольцо из затонувшей Атлантиды, но гости смеются над «ржавой безделушкой». Андерсон при всех отчитывает жену: пусть лучше попросит денег на подарок, чем позорит его подделкой.</span> <span class="ep-hook">Правда ли кольцо ничего не стоит?</span></span></span></a></li>
+      <li id="ep-19" data-n="19"><a href="#ep-19"><span class="ep-no">19</span><span class="ep-body"><span class="ep-title">Изумруд Хлои</span><span class="ep-desc"><span class="ep-text">Хлоя дарит Андерсону редкие часы и изумрудное кольцо за миллион. Все ждут, какое кольцо он наденет, и Фрейя молча надеется, что он выберет её. Андерсон надевает кольцо Хлои, а Картер шутит, что оно почти обручальное. Потом объявляют, что Андерсона приняли в Адмиралтейский круг, и Хлоя намекает, что это её заслуга.</span> <span class="ep-hook">Позволит ли Фрейя ей снова соврать?</span></span></span></a></li>
+      <li id="ep-20" data-n="20"><a href="#ep-20"><span class="ep-no">20</span><span class="ep-body"><span class="ep-title">Бассейн</span><span class="ep-desc"><span class="ep-text">Фрейя спрашивает Хлою, точно ли это она добилась приглашения, и Андерсон снова обвиняет жену в ревности. До конца контракта полчаса, и Фрейя решает больше ничего не объяснять. Хлоя уводит её «поговорить по-женски» к бассейну, заявляет, что Андерсон любит только её, и прыгает в воду, утягивая Фрейю за собой.</span> <span class="ep-hook">Кого спасёт Андерсон?</span></span></span></a></li>
+      <li id="ep-21" data-n="21"><a href="#ep-21"><span class="ep-no">21</span><span class="ep-body"><span class="ep-title">Свобода</span><span class="ep-desc"><span class="ep-text">Андерсон прыгает в бассейн и вытаскивает Хлою, а Фрейя остаётся в воде одна. Хлоя рыдает, что её толкнули, и Андерсон, как всегда, верит ей. В эту минуту истекает срок контракта. Фрейя мысленно прощается: отныне она принадлежит только себе. А Андерсон вдруг чувствует, будто из его жизни уходит что-то очень важное.</span> <span class="ep-hook">Поймёт ли он, что именно?</span></span></span></a></li>
+      <li id="ep-22" data-n="22"><a href="#ep-22"><span class="ep-no">22</span><span class="ep-body"><span class="ep-title">Обещание выполнено</span><span class="ep-desc"><span class="ep-text">Фрейя вспоминает просьбу Генри: три года быть рядом с внуком, оберегать его из тени и ничего не рассказывать. Обещание выполнено, Андерсон может стоять на ногах сам. Но муж снова отчитывает её за «нападение» на Хлою. И тут в зал входит Август Торн и извиняется перед Фрейей за опоздание.</span> <span class="ep-hook">Откуда сын директора знает «домохозяйку»?</span></span></span></a></li>
+      <li id="ep-23" data-n="23"><a href="#ep-23"><span class="ep-no">23</span><span class="ep-body"><span class="ep-title">Миссис Андерсон?</span><span class="ep-desc"><span class="ep-text">Гости поражены. Картер советует Августу не тратить время на «прислугу», но Август видит, что Фрейя пострадала, и обрушивается на Андерсона: жена упала в бассейн, а он носит на руках другую. Андерсон оправдывается, что Хлоя просто подруга. Август язвительно замечает, что принял Хлою за хозяйку дома, и увозит Фрейю в больницу.</span> <span class="ep-hook">Что будет дальше?</span></span></span></a></li>
+      <li id="ep-24" data-n="24"><a href="#ep-24"><span class="ep-no">24</span><span class="ep-body"><span class="ep-title">Я займу твоё место</span><span class="ep-desc"><span class="ep-text">Уходя, Август бросает Андерсону: если тот не умеет ценить Фрейю, её мужем станет он. Хлоя в ярости: как эта «бесполезная» женщина вскружила голову самому Августу Торну? Андерсон хочет пойти следом, но Хлоя хватается за ногу и умоляет не оставлять её.</span> <span class="ep-hook">Кого выберет Андерсон?</span></span></span></a></li>
+      <li id="ep-25" data-n="25"><a href="#ep-25"><span class="ep-no">25</span><span class="ep-body"><span class="ep-title">Открытая дверь</span><span class="ep-desc"><span class="ep-text">Андерсон остаётся с Хлоей. В больнице Август предлагает Фрейе стать её мужем: он, в отличие от Андерсона, умеет её ценить. Фрейя честно отвечает, что не готова об этом думать, и Август обещает ждать. Торны хотят прекратить любую поддержку Локвудов, но Фрейя останавливает их: она обещала Генри помогать внуку.</span> <span class="ep-hook">Узнает ли Андерсон, кто его защищает?</span></span></span></a></li>
+      <li id="ep-26" data-n="26"><a href="#ep-26"><span class="ep-no">26</span><span class="ep-body"><span class="ep-title">Я ухожу</span><span class="ep-desc"><span class="ep-text">Андерсон привозит Хлою домой и велит Фрейе за ней ухаживать: мол, это она её покалечила. Фрейя отвечает, что уходит. Андерсон считает это пустой угрозой, обвиняет её в романе с Августом и в том, что она опозорила его фальшивым кольцом. Фрейя ещё раз повторяет, что кольцо настоящее, и предлагает развестись.</span> <span class="ep-hook">Подпишет ли он?</span></span></span></a></li>
+      <li id="ep-27" data-n="27"><a href="#ep-27"><span class="ep-no">27</span><span class="ep-body"><span class="ep-title">Подпись</span><span class="ep-desc"><span class="ep-text">Хлоя показывает Андерсону: Фрейя уже подписала бумаги. Он упрекает жену в неблагодарности и предсказывает, что Август быстро ею наиграется. Андерсон ставит подпись, а потом вдруг пытается всё вернуть: разве можно рушить брак из-за такой мелочи? Фрейя видит, что он так ничего и не понял. Он предлагает ей денег больше, чем даст Август.</span> <span class="ep-hook">Что ответит Фрейя?</span></span></span></a></li>
+      <li id="ep-28" data-n="28"><a href="#ep-28"><span class="ep-no">28</span><span class="ep-body"><span class="ep-title">Три миллиона</span><span class="ep-desc"><span class="ep-text">Андерсон велит Фрейе собирать вещи и уходить. Хлоя требует, чтобы та оставила всё, что купил муж, даже платье, в котором стоит. Фрейя кладёт на стол карту с тремя миллионами: этого хватит за платье, а остальное пусть будет платой за три года жилья и стола.</span> <span class="ep-hook">Откуда у «домохозяйки» такие деньги?</span></span></span></a></li>
+      <li id="ep-29" data-n="29"><a href="#ep-29"><span class="ep-no">29</span><span class="ep-body"><span class="ep-title">Машина у ворот</span><span class="ep-desc"><span class="ep-text">Андерсон уверен, что деньги дал Август, и с презрением отказывается их брать. Фрейя отвечает, что заработала их сама. У дома её ждёт кортеж, и шофёр почтительно приглашает её в машину. Фрейя говорит, что отныне их ничего не связывает. Андерсон уверен, что через два дня она приползёт обратно.</span> <span class="ep-hook">Так ли это?</span></span></span></a></li>
+      <li id="ep-30" data-n="30"><a href="#ep-30"><span class="ep-no">30</span><span class="ep-body"><span class="ep-title">Поместье Торнов</span><span class="ep-desc"><span class="ep-text">Чарльз Торн встречает Фрейю в своём поместье как почётную гостью, а Август надевает ей браслет, который открывает любые двери семьи Торн. Тем временем Андерсон и Хлоя идут на открытие самого закрытого клуба города: Хлоя хвастается, что приглашения достал её дядя. Вдруг на крышу клуба садится вертолёт.</span> <span class="ep-hook">Кто же прилетел?</span></span></span></a></li>
+      <li id="ep-31" data-n="31"><a href="#ep-31"><span class="ep-no">31</span><span class="ep-body"><span class="ep-title">Незнакомка с вертолёта</span><span class="ep-desc"><span class="ep-text">Из вертолёта выходит ослепительная Фрейя. Картер не узнаёт её и пытается познакомиться, но получает отказ. Друзья Андерсона и Хлоя высмеивают её: вертолёт взяла напрокат, украшения одолжила. Андерсон бросает, что развод был лучшим решением в его жизни. Фрейя отвечает, что думает точно так же.</span> <span class="ep-hook">Пустят ли её в клуб?</span></span></span></a></li>
+      <li id="ep-32" data-n="32"><a href="#ep-32"><span class="ep-no">32</span><span class="ep-body"><span class="ep-title">Только по приглашениям</span><span class="ep-desc"><span class="ep-text">Хлоя преграждает Фрейе путь: сюда пускают только богатых и важных людей, а не охотниц за деньгами. Она предлагает Фрейе встать на колени и попроситься к ней в прислугу. Охрана у лифта подтверждает, что подняться могут только приглашённые гости.</span> <span class="ep-hook">Неужели Фрейю выставят на глазах у бывшего мужа?</span></span></span></a></li>
+      <li id="ep-33" data-n="33"><a href="#ep-33"><span class="ep-no">33</span><span class="ep-body"><span class="ep-title">Главная гостья</span><span class="ep-desc"><span class="ep-text">Охранник вдруг узнаёт Фрейю, извиняется и с поклоном провожает её к лифту. Хлоя пытается возмутиться, но охрана объясняет: эта гостья может пройти куда угодно, а кому не нравится, может уходить. Андерсон потрясён и бежит за Фрейей.</span> <span class="ep-hook">Догонит ли он её?</span></span></span></a></li>
+      <li id="ep-34" data-n="34"><a href="#ep-34"><span class="ep-no">34</span><span class="ep-body"><span class="ep-title">Я любила тебя</span><span class="ep-desc"><span class="ep-text">Андерсон умоляет Фрейю вернуться домой и даже великодушно «прощает» ей других мужчин. Фрейя отвечает, что тот дом больше не её и она прекрасно проживёт без него. Она признаётся, что очень его любила, но теперь ничего не осталось. На вопрос, кто она теперь, Фрейя не отвечает и уходит.</span> <span class="ep-hook">Что останется у Андерсона без неё?</span></span></span></a></li>
+      <li id="ep-35" data-n="35"><a href="#ep-35"><span class="ep-no">35</span><span class="ep-body"><span class="ep-title">Всё рушится</span><span class="ep-desc"><span class="ep-text">Поставщики отказываются продлевать контракты, крупные клиенты уходят. Секретарь объясняет: все они работали с Андерсоном только из-за его жены. Дома пижама больше не пахнет как раньше, и Андерсон не может уснуть. Горничная Люси рассказывает, что хозяйка сама готовила особую смесь, чтобы он спал, и никому не открывала рецепт.</span> <span class="ep-hook">Поймёт ли он, сколько она для него делала?</span></span></span></a></li>
+      <li id="ep-36" data-n="36"><a href="#ep-36"><span class="ep-no">36</span><span class="ep-body"><span class="ep-title">Флешка деда</span><span class="ep-desc"><span class="ep-text">Люси приносит сертификат: кольцо из Атлантиды подлинное и стоит десять миллионов. Андерсон звонит Фрейе, но номер больше не обслуживается. Тогда он вспоминает о флешке, которую дед велел открыть только через три года. Генри рассказывает: каждый успех внука был делом Фрейи, а кто она на самом деле, Андерсон должен узнать сам.</span> <span class="ep-hook">Сможет ли он её вернуть?</span></span></span></a></li>
+      <li id="ep-37" data-n="37"><a href="#ep-37"><span class="ep-no">37</span><span class="ep-body"><span class="ep-title">Морская Богиня</span><span class="ep-desc"><span class="ep-text">Чарльз Торн сообщает Фрейе, что Андерсон подписал развод, и предлагает лишить Локвудов места в Адмиралтейском круге. Фрейя запрещает: пусть это будет её последней услугой бывшему мужу. Чарльз склоняет голову перед своей Морской Богиней. Через три дня Локвуды вступят в круг, а Богиня впервые появится перед обществом.</span> <span class="ep-hook">Кто узнает её первым?</span></span></span></a></li>
+      <li id="ep-38" data-n="38"><a href="#ep-38"><span class="ep-no">38</span><span class="ep-body"><span class="ep-title">Легенда</span><span class="ep-desc"><span class="ep-text">В штаб-квартире круга Хлоя знакомит Андерсона со своим дядей Грантом, который отвечает за церемонию. Гости пересказывают легенду: Морская Богиня исполняет желания тех, кто заключит с ней договор, и ей подчиняются миллиардеры и главы государств. Сегодня она впервые лично примет новых членов, и почётный гость здесь Андерсон. Картер уверен, что всё это заслуга Хлои.</span> <span class="ep-hook">Неужели?</span></span></span></a></li>
+      <li id="ep-39" data-n="39"><a href="#ep-39"><span class="ep-no">39</span><span class="ep-body"><span class="ep-title">Чьи это заслуги?</span><span class="ep-desc"><span class="ep-text">Хлоя при всех перечисляет, что сделала для Андерсона: инвестиции, проекты, место в круге. Но Андерсон помнит слова деда: всё это сделала Фрейя. Кто из них лжёт? В зал входит загадочная женщина, и гости шепчутся, не Богиня ли это.</span> <span class="ep-hook">Кто она?</span></span></span></a></li>
+      <li id="ep-40" data-n="40"><a href="#ep-40"><span class="ep-no">40</span><span class="ep-body"><span class="ep-title">Через парадную дверь</span><span class="ep-desc"><span class="ep-text">Гости узнают бывшую жену Андерсона и смеются над ней, а Хлоя требует выгнать «охотницу за деньгами». Андерсон велит Картеру замолчать и просит Фрейю подождать его внизу. Фрейя спокойно отвечает, что не собирается снова за него замуж, но уйти не может: это она пустила Локвудов в круг.</span> <span class="ep-hook">Кто ей поверит?</span></span></span></a></li>
+      <li id="ep-41" data-n="41"><a href="#ep-41"><span class="ep-no">41</span><span class="ep-body"><span class="ep-title">Последняя воля Генри</span><span class="ep-desc"><span class="ep-text">Хлоя смеётся над «сказками» Фрейи и оскорбляет покойного Генри. Фрейя говорит, что пришла лишь исполнить его последнюю волю. Андерсон требует объяснить, что она делала эти три года, но Фрейя отвечает, что больше ничего ему не должна. Хлоя зовёт Андерсона замуж, а гости требуют вывести Фрейю до прихода Богини.</span> <span class="ep-hook">Кто за неё заступится?</span></span></span></a></li>
+      <li id="ep-42" data-n="42"><a href="#ep-42"><span class="ep-no">42</span><span class="ep-body"><span class="ep-title">Гостья Августа</span><span class="ep-desc"><span class="ep-text">В зал входит Август Торн и спрашивает, кто посмел выгонять его гостью. Хлоя уверяет, что Фрейя лгунья, но Август отвечает, что пришёл сюда только ради неё, и добавляет: если Фрейя согласится, он женится на ней хоть сегодня.</span> <span class="ep-hook">Так вот ради кого она бросила Андерсона?</span></span></span></a></li>
+      <li id="ep-43" data-n="43"><a href="#ep-43"><span class="ep-no">43</span><span class="ep-body"><span class="ep-title">Звонок дяде</span><span class="ep-desc"><span class="ep-text">Хлоя предупреждает Августа: заступаясь за Фрейю, он рискует разгневать Богиню. Август отвечает, что ему всё равно. Хлоя звонит дяде Гранту, и тот обещает лично разобраться с тем, кто обидел почётных гостей. Андерсон умоляет Фрейю уйти, пока не поздно.</span> <span class="ep-hook">Кто здесь настоящая гостья Богини?</span></span></span></a></li>
+      <li id="ep-44" data-n="44"><a href="#ep-44"><span class="ep-no">44</span><span class="ep-body"><span class="ep-title">Женись на мне снова</span><span class="ep-desc"><span class="ep-text">Андерсон просит Августа увести Фрейю, но Август обещает сам всё объяснить Богине. Фрейю трогает, что он защищает её, даже не зная, кто она. Хлоя пугает: если Богиня узнает о самозванке, Локвуды потеряют членство. И тогда Андерсон предлагает Фрейе снова выйти за него замуж.</span> <span class="ep-hook">Что она ответит?</span></span></span></a></li>
+      <li id="ep-45" data-n="45"><a href="#ep-45"><span class="ep-no">45</span><span class="ep-body"><span class="ep-title">Я люблю тебя</span><span class="ep-desc"><span class="ep-text">Хлоя в ярости, но Андерсон признаётся: без Фрейи он не может ни спать, ни жить. Он говорит Фрейе, что любит её, и просит выйти за него снова. Фрейя отвечает, что ждала этих слов три года. Но вернуться к прежнему они уже не могут.</span> <span class="ep-hook">Неужели всё кончено?</span></span></span></a></li>
+      <li id="ep-46" data-n="46"><a href="#ep-46"><span class="ep-no">46</span><span class="ep-body"><span class="ep-title">Слеза богини</span><span class="ep-desc"><span class="ep-text">Хлоя смеётся, что Фрейя пришла лишь посмотреть, как бывший муж стоит перед ней на коленях. Появляется Грант и требует, чтобы Фрейя ушла, но Август заявляет, что она с ним. Хлоя показывает гостям жемчужину, «слезу Морской Богини»: тот, кто ею владеет, может загадать Богине любое желание.</span> <span class="ep-hook">Что собирается загадать Хлоя?</span></span></span></a></li>
+      <li id="ep-47" data-n="47"><a href="#ep-47"><span class="ep-no">47</span><span class="ep-body"><span class="ep-title">Охрана</span><span class="ep-desc"><span class="ep-text">Фрейя предупреждает: если она уйдёт, церемонии не будет. Её поднимают на смех. Грант напоминает персоналу, что любая ошибка при Богине будет стоить им работы, и велит охране вывести Фрейю. Август встаёт у них на пути, но Грант говорит, что сегодня даже ему не позволят своевольничать. Охрана бросается на Фрейю.</span> <span class="ep-hook">Чем это закончится?</span></span></span></a></li>
+      <li id="ep-48" data-n="48"><a href="#ep-48"><span class="ep-no">48</span><span class="ep-body"><span class="ep-title">Сила Фрейи</span><span class="ep-desc"><span class="ep-text">Охранники не могут даже прикоснуться к Фрейе, и Хлоя кричит, что это колдовство. Август признаётся, что любит Фрейю и не даст её в обиду. Андерсон при всех берёт её за руку, впервые за три года, но Фрейя напоминает: он ни разу её не любил.</span> <span class="ep-hook">Что сделает Грант?</span></span></span></a></li>
+      <li id="ep-49" data-n="49"><a href="#ep-49"><span class="ep-no">49</span><span class="ep-body"><span class="ep-title">Директор</span><span class="ep-desc"><span class="ep-text">На Фрейю наставляют оружие и велят уходить, если ей дорога жизнь. В этот момент в зал входят Чарльз Торн и старейшины круга. Грант жалуется, что эта женщина ворвалась сюда и напала на охрану, а Андерсон просит простить бывшую жену. Август объявляет отцу, что любит Фрейю и женится на ней.</span> <span class="ep-hook">Как поступит Чарльз?</span></span></span></a></li>
+      <li id="ep-50" data-n="50"><a href="#ep-50"><span class="ep-no">50</span><span class="ep-body"><span class="ep-title">Да здравствует Богиня</span><span class="ep-desc"><span class="ep-text">Чарльз обрывает обидчиков, называет всех глупцами и склоняется перед Фрейей. Весь зал опускается на колени: Фрейя и есть Морская Богиня. Она рассказывает, что когда-то исполняла желания людей силой жемчужины, а те, кому она помогла, сделали её своей покровительницей, и она основала Адмиралтейский круг. Август наконец понимает, как она спасла его в море.</span> <span class="ep-hook">Что почувствует Андерсон?</span></span></span></a></li>
+      <li id="ep-51" data-n="51"><a href="#ep-51"><span class="ep-no">51</span><span class="ep-body"><span class="ep-title">Ты хоть раз мне поверил?</span><span class="ep-desc"><span class="ep-text">Чарльз объявляет: все три года именно Фрейя тайно поддерживала компанию Локвудов. Картер умоляет о пощаде. Андерсон спрашивает, почему она молчала, а Фрейя напоминает, сколько раз говорила ему правду о маршруте и о Хлое. Андерсон узнаёт, что даже место в круге Фрейя сохранила для него сама.</span> <span class="ep-hook">Почему она всё ещё ему помогает?</span></span></span></a></li>
+      <li id="ep-52" data-n="52"><a href="#ep-52"><span class="ep-no">52</span><span class="ep-body"><span class="ep-title">Разоблачение</span><span class="ep-desc"><span class="ep-text">Фрейя показывает всем, что на самом деле произошло у бассейна. Андерсон понимает, что из-за лжи Хлои потерял целую жизнь с Фрейей, и умоляет начать сначала. Фрейя отвечает, что выполнила всё, что обещала его деду, и теперь он должен справляться сам. Локвуды становятся членами круга, Гранта отстраняют от дел, а с Хлоей все разрывают связи.</span> <span class="ep-hook">Смирится ли Хлоя?</span></span></span></a></li>
+      <li id="ep-53" data-n="53"><a href="#ep-53"><span class="ep-no">53</span><span class="ep-body"><span class="ep-title">Всего лишь слеза</span><span class="ep-desc"><span class="ep-text">Хлоя в отчаянии загадывает на жемчужине желание: чтобы Фрейя навсегда ушла на дно океана. Ничего не происходит. Фрейя объясняет: это всего лишь слеза, которую она пролила за Андерсона, чтобы хранить его в море, а одна слеза не договор. И рассказывает, что умирающий Генри потратил своё последнее желание на внука: три года рядом с Андерсоном должны были подарить ей свободу от моря.</span> <span class="ep-hook">Что ещё она скрывала?</span></span></span></a></li>
+      <li id="ep-54" data-n="54"><a href="#ep-54"><span class="ep-no">54</span><span class="ep-body"><span class="ep-title">Последний урок</span><span class="ep-desc"><span class="ep-text">Фрейя признаётся: всё начиналось как договор, но за три года она полюбила Андерсона и даже думала остаться. Он умоляет дать ему ещё один шанс, но она отвечает, что всё кончено. Генри мог продлить себе жизнь, а выбрал сделать внука сильным, и это её последний урок. Андерсон прогоняет Хлою: из-за неё он потерял единственного человека, который любил его по-настоящему.</span> <span class="ep-hook">Остановится ли Хлоя?</span></span></span></a></li>
+      <li id="ep-55" data-n="55"><a href="#ep-55"><span class="ep-no">55</span><span class="ep-body"><span class="ep-title">Слеза Русалки</span><span class="ep-desc"><span class="ep-text">Хлоя бросается на Фрейю с ножом, и Андерсон закрывает её собой. Фрейя исцеляет его рану. Андерсон обещает взять на себя всё, что оставил дед, и стать человеком, которым тот мог бы гордиться. Он спрашивает, сможет ли Фрейя когда-нибудь снова его полюбить. Ответа в сериале нет. По словам зрителей, в последней сцене Фрейя уходит, оставив на столе свою слезу, и у Андерсона остаётся одно желание.</span> <span class="ep-hook">Конец.</span></span></span></a></li>
+    </ol>
   </section>
 
-  <section id="finale">
-    <div class="wrap">
-      <h2>Финал</h2>
-      <p class="sub">Чем закончилась история Фрейи и Андерсона</p>
-      <details class="spoiler">
-        <summary>
-          <span>Открыть финал<span class="warn">Осторожно: здесь главные спойлеры</span></span>
-          <span class="chev" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </summary>
-        <div class="body">
-          <p>Фрейя раскрывает правду: все три года именно она тайно поддерживала компанию Локвудов. Андерсон умоляет начать всё сначала, но она отвечает, что выполнила всё, что обещала его деду, и дальше ему придётся справляться самому. Место Локвудов в Адмиралтейском круге она всё же сохраняет, как последнюю услугу. Ложь Хлои раскрыта, круг разрывает с ней все связи, а её дядю Гранта отстраняют от дел.</p>
-          <p>Тогда Хлоя загадывает на жемчужине желание: чтобы Фрейя навсегда ушла на дно океана. Ничего не происходит. Эта жемчужина всего лишь слеза, которую Фрейя когда-то пролила за Андерсона, чтобы хранить его в море. Одна слеза не договор, и власти над Фрейей у неё нет. Отсюда и название сериала.</p>
-          <p>Фрейя рассказывает, о чём на самом деле попросил Генри. Он мог потратить последнее желание на то, чтобы прожить подольше, но потратил его на внука: если Фрейя три года будет рядом с Андерсоном, она станет свободной от моря. Она признаётся, что за эти годы полюбила мужа и даже думала остаться с ним. Но всё кончено.</p>
-          <p>Хлоя в последний раз бросается на Фрейю с ножом. Андерсон закрывает её собой и получает удар, а Фрейя исцеляет его. Андерсон обещает стать человеком, которым гордился бы дед, и спрашивает, сможет ли она когда-нибудь снова его полюбить. Ответа в сериале нет.</p>
-          <p class="note">По словам зрителей, в последней сцене Фрейя уходит, оставив на столе свою слезу. У Андерсона остаётся одно желание.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <h2>Вопросы и ответы</h2>
-      <p class="sub">Коротко о сериале</p>
-      <div class="faq">
-        <details>
-          <summary>Сколько серий в «Слезе Русалки»?</summary>
-          <p>55 серий. Первые 15 бесплатные, платные начинаются с 16-й.</p>
-        </details>
-        <details>
-          <summary>Где смотреть официально?</summary>
-          <p>На ReelShort, на сайте и в приложении для iPhone и Android. Есть версия с русским дубляжом.</p>
-        </details>
-        <details>
-          <summary>Сериал уже закончился?</summary>
-          <p>Да, все 55 серий вышли, ждать новых не нужно.</p>
-        </details>
-        <details>
-          <summary>Там играют живые актёры?</summary>
-          <p>Нет. По данным ReelShort, это анимационный сериал, созданный с помощью ИИ.</p>
-        </details>
-        <details>
-          <summary>Будет ли второй сезон?</summary>
-          <p>Пока ничего не объявлено. Зрители просят продолжение, потому что финал остаётся открытым.</p>
-        </details>
-      </div>
-    </div>
+  <section class="block faq" id="faq">
+    <div class="block-head"><h2>Вопросы</h2></div>
+    <details>
+      <summary>Где смотреть сериал официально?</summary>
+      <p>В приложении и на сайте ReelShort. Есть версия с русским дубляжом. Первые 15 серий бесплатные.</p>
+    </details>
+    <details>
+      <summary>Сериал уже закончился?</summary>
+      <p>Да, все 55 серий вышли.</p>
+    </details>
+    <details>
+      <summary>Там играют живые актёры?</summary>
+      <p>Нет. По данным ReelShort, это анимационный сериал, созданный с помощью ИИ.</p>
+    </details>
+    <details>
+      <summary>Как продолжить с того места, где остановились?</summary>
+      <p>Сайт запоминает последнюю открытую серию на этом устройстве, и кнопка вверху ведёт прямо к ней. Прочитанные серии отмечены точкой.</p>
+    </details>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>Это фанатский пересказ, написанный своими словами. Сериал «Слеза Русалки» (The Mermaid's Tear) и его персонажи принадлежат ReelShort и Crazy Maple Studio. Сайт не связан с ReelShort.</p>
-    <p><a href="https://www.reelshort.com/ru/movie/%D1%81%D0%BB%D0%B5%D0%B7%D0%B0-%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%BA%D0%B8-6ae846e5aec50cdc9504ca43" target="_blank" rel="noopener">Смотреть сериал на ReelShort ↗</a></p>
-  </div>
+  <p>Фанатский пересказ, написанный своими словами. Сериал «Слеза Русалки» (The Mermaid's Tear) и его персонажи принадлежат ReelShort и Crazy Maple Studio. Сайт с ними не связан.</p>
+  <p><a href="https://www.reelshort.com/ru/movie/%D1%81%D0%BB%D0%B5%D0%B7%D0%B0-%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%BA%D0%B8-6ae846e5aec50cdc9504ca43" target="_blank" rel="noopener">Смотреть на ReelShort ↗</a></p>
 </footer>
+</div>
 
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title" hidden>
+  <div class="r-inner">
+    <div class="r-top">
+      <button class="icon-btn" id="r-close" type="button" aria-label="Закрыть серию">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="r-count" id="r-count">Серия 1 из 55</span>
+      <button class="icon-btn" id="r-grid" type="button" aria-label="Все серии">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+    </div>
+    <div class="r-progress" aria-hidden="true"><span id="r-bar"></span></div>
+    <article class="r-body" id="r-body" tabindex="-1">
+      <div class="r-cover">
+        <svg viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C60 10 110 46 170 28 S280 8 330 30 S390 40 400 34 V70 H0Z" fill="#0a3a49"/><path d="M0 48 C70 34 120 60 190 48 S310 34 360 48 S395 52 400 50 V70 H0Z" fill="#082f3c"/></svg>
+        <div class="r-ep"><small>СЕРИЯ</small><b id="r-num">1</b></div>
+      </div>
+      <h2 class="r-title" id="r-title"></h2>
+      <p class="r-text" id="r-text"></p>
+      <p class="r-hook" id="r-hook"></p>
+      <p class="r-hint">Листайте влево и вправо, чтобы переключать серии.</p>
+    </article>
+    <nav class="r-nav" aria-label="Переключение серий">
+      <button type="button" id="r-prev">← Назад</button>
+      <button type="button" id="r-next" class="primary">Следующая →</button>
+    </nav>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var TOTAL = 55;
+  var baseTitle = document.title;
+  var items = [].slice.call(document.querySelectorAll('.eps > li'));
+  var eps = items.map(function (li) {
+    return {
+      title: li.querySelector('.ep-title').textContent,
+      text: li.querySelector('.ep-text').textContent,
+      hook: li.querySelector('.ep-hook').textContent
+    };
+  });
+
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  var read = load('sr-read', []);
+  if (!Array.isArray(read)) read = [];
+  var last = +load('sr-last', 0) || 0;
+  var current = 0;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('grid');
+  var rangeBtns = [].slice.call(document.querySelectorAll('.ranges button'));
+  var rangeStart = last > 30 ? 31 : 1;
+
+  function isRead(n) { return read.indexOf(n) > -1; }
+
+  function renderGrid() {
+    var end = rangeStart === 1 ? 30 : TOTAL;
+    var html = '';
+    for (var i = rangeStart; i <= end; i++) {
+      var cls = 'tile' + (isRead(i) ? ' read' : '') + (i === last ? ' current' : '');
+      html += '<a class="' + cls + '" href="#ep-' + i + '" aria-label="Серия ' + i + (isRead(i) ? ', прочитана' : '') + '">' + i + '</a>';
+    }
+    grid.innerHTML = html;
+    rangeBtns.forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.range === rangeStart)); });
+  }
+  rangeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { rangeStart = +b.dataset.range; renderGrid(); });
+  });
+
+  function markList() {
+    items.forEach(function (li, i) { li.classList.toggle('read', isRead(i + 1)); });
+  }
+
+  var cta = $('cta'), restart = $('restart');
+  function renderCta() {
+    if (last) {
+      cta.href = '#ep-' + last;
+      cta.textContent = '▶ Продолжить: серия ' + last;
+      restart.hidden = false;
+    } else {
+      cta.href = '#ep-1';
+      cta.textContent = '▶ Читать с 1-й серии';
+      restart.hidden = true;
+    }
+  }
+
+  var syn = $('synopsis'), more = $('more');
+  syn.classList.add('clamp');
+  more.hidden = false;
+  more.addEventListener('click', function () {
+    var open = syn.classList.toggle('clamp') === false;
+    more.textContent = open ? 'Свернуть' : 'Ещё';
+  });
+
+  var reader = $('reader'), rBody = $('r-body'), prev = $('r-prev'), next = $('r-next');
+
+  function openEp(n) {
+    var ep = eps[n - 1];
+    if (!ep) return;
+    current = n;
+    $('r-num').textContent = n;
+    $('r-count').textContent = 'Серия ' + n + ' из ' + TOTAL;
+    $('r-title').textContent = ep.title;
+    $('r-text').textContent = ep.text;
+    $('r-hook').textContent = ep.hook;
+    $('r-bar').style.width = (n / TOTAL * 100) + '%';
+    prev.disabled = n === 1;
+    next.textContent = n === TOTAL ? 'К списку серий' : 'Следующая →';
+    reader.hidden = false;
+    document.body.classList.add('reading');
+    rBody.scrollTop = 0;
+    try { rBody.focus({ preventScroll: true }); } catch (e) { rBody.focus(); }
+    if (!isRead(n)) { read.push(n); save('sr-read', read); }
+    last = n; save('sr-last', n);
+    rangeStart = n > 30 ? 31 : 1;
+    renderGrid(); markList(); renderCta();
+    document.title = 'Серия ' + n + ' · Слеза Русалки';
+  }
+
+  function hideReader() {
+    reader.hidden = true;
+    document.body.classList.remove('reading');
+    document.title = baseTitle;
+  }
+
+  function clearHash() {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  function closeTo(targetId) {
+    var n = current;
+    clearHash();
+    hideReader();
+    var el = document.getElementById(targetId || ('ep-' + n));
+    if (el) el.scrollIntoView({ block: targetId ? 'start' : 'center' });
+  }
+
+  function go(n) {
+    history.replaceState(null, '', '#ep-' + n);
+    openEp(n);
+  }
+
+  function route() {
+    var m = location.hash.match(/^#ep-(\d+)$/);
+    if (m && +m[1] >= 1 && +m[1] <= TOTAL) openEp(+m[1]);
+    else if (!reader.hidden) hideReader();
+  }
+
+  prev.addEventListener('click', function () { if (current > 1) go(current - 1); });
+  next.addEventListener('click', function () { if (current < TOTAL) go(current + 1); else closeTo('episodes'); });
+  $('r-close').addEventListener('click', function () { closeTo(); });
+  $('r-grid').addEventListener('click', function () { closeTo('episodes'); });
+
+  document.addEventListener('keydown', function (e) {
+    if (reader.hidden) return;
+    if (e.key === 'Escape') closeTo();
+    else if (e.key === 'ArrowRight' && current < TOTAL) go(current + 1);
+    else if (e.key === 'ArrowLeft' && current > 1) go(current - 1);
+  });
+
+  var sx = 0, sy = 0;
+  rBody.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  rBody.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50) {
+      if (dx < 0 && current < TOTAL) go(current + 1);
+      else if (dx > 0 && current > 1) go(current - 1);
+    }
+  }, { passive: true });
+
+  var toast = $('toast'), toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg; toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 2200);
+  }
+  $('share').addEventListener('click', function () {
+    var url = location.href;
+    if (navigator.share) {
+      navigator.share({ title: 'Слеза Русалки', url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { showToast('Ссылка скопирована'); }, function () { showToast(url); });
+    } else {
+      showToast(url);
+    }
+  });
+
+  window.addEventListener('hashchange', route);
+  renderGrid(); markList(); renderCta();
+  route();
+})();
+</script>
 </body>
 </html>
